@@ -1,0 +1,37 @@
+# stereo 或 stereo_imu。launch 按 odometry_mode 加载 modes/ 下对应的 yaml。
+# enable_loop 为 true 时额外启动 loop_fusion，回环后的轨迹在 /visual_slam_path。
+# output_dir 相对工作空间根目录。实际结果目录是 <output_dir>/<odometry_mode>/。
+# 同一份文件里写 vins_estimator 和 nvblox_node。nvblox 只读取 nvblox_node。
+vins_estimator:
+  ros__parameters:
+    odometry_mode: stereo_imu
+    enable_loop: true
+    output_dir: results/vins
+    world_frame_id: map
+    # vins_visual_odom 读取这两项，不写进 VINS 的 OpenCV 配置。
+    odom_frame: odom
+    publish_tf: true
+    rect_topic: /odometry_rect
+    body_frame_id: camera_gyro_optical_frame
+    camera_frame_id: camera_left_ir_optical_frame
+    load_previous_pose_graph: 0
+    save_image: 0
+    # true 时启动 nvblox。false 时只发布里程计和回环轨迹，没有占据栅格和彩色网格。
+    enable_nvblox: true
+
+nvblox_node:
+  ros__parameters:
+    # 与 cuvslam/slam.yaml 同一套输入：/visual_odom 加上 laser_frame_router 的激光开深度和彩色。
+    # 在线只融合关键帧。/nvblox/rebuild_map 用 /visual_keyframe 缓存和 /visual_slam_path 重建并发布。
+    # /nvblox/save_map 只把当前地图写成文件。
+    odom_topic: /visual_odom
+    keyframe_topic: /visual_keyframe
+    cache_frames_for_loop_rebuild: true
+    integrate_on_keyframe: true
+    # 地平面约束只看这里。false 时保留 /visual_odom 的滚转、俯仰和高度。
+    ground_constrain: false
+    depth_topic: /camera/laser_on/depth
+    color_topic: /camera/laser_on/color
+    # Nav2 全局 static_layer 订 /map，且要求 transient_local。
+    occupancy_grid_topic: /map
+    occupancy_grid_transient_local: true

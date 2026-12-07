@@ -1,0 +1,71 @@
+# Orbbec Gemini 335。camera_link 以下的光学、红外和 IMU 坐标系由驱动在
+# driver.params.publish_tf: true 时自己发布。base_link -> camera_link 由
+# lekiwi_description 发布，下面的 extrinsic.publish_tf 保持 false。
+role: camera
+type: orbbec
+connection: usb
+enabled: true
+
+udev:
+  serial: null
+
+driver:
+  package: orbbec_camera
+  model: gemini_330_series
+  params:
+    camera_name: camera
+    serial_number: ""
+    usb_port: ""
+    publish_tf: true
+    enable_color: true
+    color_width: 640
+    color_height: 480
+    # 这台机器上 MJPG 软解跟不上 30 Hz，彩色队列会丢帧。15 Hz 是 848x480 的合法档。
+    color_fps: 30
+    enable_depth: true
+    depth_width: 640
+    depth_height: 480
+    depth_fps: 30
+    depth_registration: true
+    align_mode: SW
+    enable_laser: true
+    enable_frame_sync: true
+    interleave_ae_mode: laser
+    interleave_frame_enable: true
+    interleave_skip_enable: false
+    # hdr_sequence_index 0 为结构光，1 为泛光。
+    laser_index0_laser_control: 1
+    laser_index1_laser_control: 0
+    enable_left_ir: true
+    left_ir_width: 640
+    left_ir_height: 480
+    left_ir_fps: 30
+    enable_right_ir: true
+    right_ir_width: 640
+    right_ir_height: 480
+    right_ir_fps: 30
+    enable_point_cloud: false
+    enable_colored_point_cloud: false
+    enable_accel: true
+    enable_gyro: true
+
+# 把 /<camera_name>/gyro/sample 和 accel/sample 合成 imu_topic。
+# 放在 driver.params 外面，避免被当成 Orbbec launch 参数。
+enable_imu_merger: true
+imu_topic: /camera/imu
+
+# 空对象：内参由 Orbbec 驱动发布。USB 相机以后在这里填 width/height/fx/fy/cx/cy。
+camera_info: {}
+
+extrinsic:
+  name: base_link_to_camera
+  parent_frame: base_link
+  child_frame: camera_link
+  x: 0.10571887
+  y: 0.0
+  z: 0.082
+  roll: 0.0
+  pitch: 0.0
+  yaw: 0.0
+  publish_tf: false
+

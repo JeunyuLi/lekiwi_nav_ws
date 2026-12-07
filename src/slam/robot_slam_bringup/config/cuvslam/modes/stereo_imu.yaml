@@ -1,0 +1,23 @@
+# 双目红外 + IMU。加速度和角速度由 Orbbec 分开发布，节点按时间戳合成。
+# 噪声来自这台 Gemini 335 的 /camera/gyro/imu_info 与 /camera/accel/imu_info。
+# use_compressed 为 true 时，把两个 infra 话题改成
+# /camera/left_ir/image_raw/compressed 和 /camera/right_ir/image_raw/compressed。
+cuvslam_node:
+  ros__parameters:
+    use_compressed: false
+    reliable_qos: true
+    infra1_topic: /camera/laser_off/left_ir
+    infra2_topic: /camera/laser_off/right_ir
+    infra1_info_topic: /camera/left_ir/camera_info
+    infra2_info_topic: /camera/right_ir/camera_info
+    infra1_optical_frame: camera_left_ir_optical_frame
+    infra2_optical_frame: camera_right_ir_optical_frame
+    imu_frame: camera_gyro_optical_frame
+    accel_topic: /camera/accel/sample
+    gyro_topic: /camera/gyro/sample
+    stereo_sync_slop: 0.01
+    imu_frequency: 200.0
+    gyroscope_noise_density: 3.2e-05
+    gyroscope_random_walk: 2.0e-06
+    accelerometer_noise_density: 0.0004
+    accelerometer_random_walk: 8.0e-05

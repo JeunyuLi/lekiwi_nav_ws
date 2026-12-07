@@ -1,0 +1,35 @@
+# LeKiwi 三轮全向底盘（STS3215 x3，速度模式）。串口被 lekiwi_base_node 独占，
+# 不要同时跑 lerobot 的 lekiwi_host 或 test_base_drive.py。
+# map -> odom 和 odom -> base_footprint 由 Cartographer 发布，本节点只发 /odom_raw。
+# base_footprint -> base_link 在 robot_sensor_bringup。
+role: lekiwi_base
+type: lekiwi
+connection: usb
+enabled: true
+
+udev:
+  id_vendor: null
+  id_product: null
+  symlink: null
+
+driver:
+  package: lekiwi_ros2
+  executable: lekiwi_base_node
+  parameters:
+    port_name: /dev/ttyACM0
+    left_wheel_id: 7
+    back_wheel_id: 8
+    right_wheel_id: 9
+    wheel_radius: 0.05          # m
+    base_radius: 0.125          # m，底盘中心到轮子
+    max_wheel_raw: 3000         # ticks/s，任一轮超限时三轮等比缩放
+    max_linear_mps: 0.4
+    max_angular_radps: 1.57
+    rate_hz: 30.0
+    cmd_timeout_s: 0.5          # 超时未收到 /cmd_vel 即停车
+    cmd_vel_topic: cmd_vel
+    joint_states_topic: joint_states
+    odom_topic: odom_raw
+    odom_frame: odom
+    base_frame: base_footprint
+    publish_tf: false

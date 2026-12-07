@@ -1,0 +1,64 @@
+# 三种里程计模式共用的参数。模式专用参数在 modes/rgbd.yaml、modes/stereo.yaml 或 modes/stereo_imu.yaml。
+# slam.yaml / localization.yaml / reconstruction.yaml 里的 odometry_mode 决定 launch 加载哪一份。
+cuvslam_node:
+  ros__parameters:
+    publish_tf: true
+    provide_odom_frame: true
+    warmup_frames: 30
+    enable_slam: true
+    # provide_odom_frame 为 true 时，前端发布 odom -> base_link，后端发布 map -> odom。
+    # base_link -> base_footprint 由 robot_sensor_bringup 的静态 TF 发布。
+    base_frame: base_link
+    odom_frame: odom
+    map_frame: map
+    initial_x: 0.0
+    initial_y: 0.0
+    initial_yaw: 0.0
+
+# slam 与 localization 共用的 nvblox 参数。某一模式要改某一项时，再写进对应的 yaml。
+nvblox_node:
+  ros__parameters:
+    voxel_size: 0.05
+    # 占用栅格每边最多格数。0.05m 时 8000 格约 400m。超出后 Map 会被裁掉，再加大这个值。
+    max_grid_voxels: 8000
+    max_integration_distance: 5.0
+    slice_height: 0.04
+    slice_thickness: 0.3
+    occupancy_threshold: -0.01
+    free_threshold: 0.01
+    grid_publish_rate: 1.0
+    mesh_publish_rate: 0.5
+    esdf_publish_rate: 1.0
+    esdf_slice_min_height: 0.04
+    esdf_slice_max_height: 0.25
+    esdf_slice_num_heights: 3
+    esdf_distance_threshold: 2.0
+    # 是否生成并发布二维占据栅格 /nvblox/occupancy_grid。频率仍由 grid_publish_rate 决定。
+    publish_occupancy_grid: true
+    # 是否生成并发布 /nvblox/esdf_costmap 和 /nvblox/esdf_pointcloud。false 时不更新 ESDF。
+    publish_esdf: true
+    # 是否生成并发布 /nvblox/color_mesh。false 时不再融合颜色，也不抽取网格。
+    publish_color_mesh: true
+    integrate_color: true
+    map_frame: map
+    reliable_qos: true
+    save_name: nvblox_map
+    save_dir: ~/maps
+    load_map: ""
+    odom_topic: /visual_odom
+    keyframe_topic: /visual_keyframe
+    camera_optical_frame: camera_color_optical_frame
+    color_topic: /camera/color/image_raw
+    depth_topic: /camera/depth/image_raw
+    color_info_topic: /camera/color/camera_info
+    depth_info_topic: /camera/depth/camera_info
+    keyframe_distance: 0.05
+    keyframe_angle: 0.052
+    stationary_window: 90
+    stationary_enter_distance: 0.02
+    stationary_exit_distance: 0.15
+    motion_confirm_frames: 15
+    # 体素边长 0.05。只把贴着表面的一格标成占据，膨胀交给 Nav2。
+    esdf_obstacle_distance: 0.00
+    observed_weight_threshold: 0.5
+    ground_constrain: true

@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- base_link +X = Fusion +Y, +Y = Fusion -X, +Z = Fusion +Z. Units are meters. -->
+<robot name="lekiwi_nav" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find lekiwi_description)/urdf/components/lekiwi_body.urdf.xacro"/>
+  <xacro:include filename="$(find lekiwi_description)/urdf/components/lekiwi_wheels.urdf.xacro"/>
+</robot>

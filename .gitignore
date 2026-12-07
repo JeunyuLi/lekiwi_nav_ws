@@ -1,0 +1,61 @@
+.env
+build/
+install/
+log/
+docker/wheels/
+
+# 本地数据，不进仓库。
+data/**
+
+# 回放和调参结果，不进仓库。
+results/
+
+# 本地调参脚本，不进仓库。保留工作区初始化、tmux 和 Isaac 启动脚本。
+scripts/*
+!scripts/init_workspace.sh
+!scripts/run_in_container_tmux.sh
+!scripts/run_lekiwi_isaac.sh
+
+# nvblox C++ 安装前缀，不进仓库。
+deps/
+
+# vcs import 的子仓库不进本仓库，清单在 repos/*.repos。
+src/**
+!src/sensor_driver/
+!src/sensor_driver/robot_sensor_bringup/
+!src/sensor_driver/robot_sensor_bringup/**
+!src/sensor_driver/lekiwi_description/
+!src/sensor_driver/lekiwi_description/**
+!src/slam/
+!src/slam/cuvslam_ros2/
+!src/slam/cuvslam_ros2/**
+!src/slam/dense_mapping/
+!src/slam/dense_mapping/**
+!src/slam/robot_slam_bringup/
+!src/slam/robot_slam_bringup/**
+!src/slam/robot_maps/
+!src/slam/robot_maps/cartographer/
+!src/slam/robot_maps/cartographer/generate_map.sh
+!src/slam/robot_maps/cartographer/set_active_map.sh
+!src/slam/robot_maps/cuvslam/
+!src/slam/robot_maps/cuvslam/generate_map.sh
+!src/slam/robot_maps/cuvslam/set_active_map.sh
+!src/slam/robot_maps/vins/
+!src/slam/robot_maps/vins/generate_map.sh
+!src/slam/nvblox_ros2/
+!src/slam/nvblox_ros2/**
+!src/control/
+!src/control/lerobot_overlay/
+!src/control/lerobot_overlay/**
+!src/control/lekiwi_ros2/
+!src/control/lekiwi_ros2/**
+!src/navigation/
+!src/navigation/robot_navigation_bringup/
+!src/navigation/robot_navigation_bringup/**
+!src/simulation/
+!src/simulation/**
+# 仿真场景资源很大，不进仓库。
+src/simulation/assets/enviroments/
+
+**/__pycache__/
+**/.pytest_cache/

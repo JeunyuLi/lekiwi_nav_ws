@@ -1,0 +1,18 @@
+cuvslam_node:
+  ros__parameters:
+    # rgbd、stereo 或 stereo_imu。launch 按这个值加载 modes/ 下对应的 yaml。
+    odometry_mode: stereo_imu
+    auto_localize: false
+    map_folder: ~/cuvslam_maps
+    # true 时启动 nvblox，发布占据栅格和彩色网格。false 时只发布里程计和后端轨迹。
+    enable_nvblox: true
+
+nvblox_node:
+  ros__parameters:
+    # 在线只融合关键帧。/nvblox/rebuild_map 用 /visual_keyframe 缓存和 /visual_slam_path 重建并发布。
+    # /nvblox/save_map 只把当前地图写成文件。
+    cache_frames_for_loop_rebuild: true
+    integrate_on_keyframe: true
+    # Nav2 全局 static_layer 订 /map，且要求 transient_local。
+    occupancy_grid_topic: /map
+    occupancy_grid_transient_local: true

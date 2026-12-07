@@ -1,0 +1,11 @@
+*
+!docker
+!docker/Dockerfile
+!docker/entrypoint.sh
+!docker/wheels
+!docker/wheels/*.whl
+!src
+!src/slam
+!src/slam/cuVSLAM
+!src/slam/cuVSLAM/examples
+!src/slam/cuVSLAM/examples/requirements.txt

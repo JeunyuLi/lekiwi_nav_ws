@@ -1,0 +1,15 @@
+# Install vcstool: sudo apt-get install python3-vcstool
+# Usage (from workspace root): vcs import < repos/sensor_driver.repos
+#
+# ldlidar_stl_ros2 固定到上游 master 的这个 commit。
+# 源码不提交进本仓库。Linux 编译需要的 pthread.h 由 scripts/init_workspace.sh 打开。
+
+repositories:
+  src/sensor_driver/OrbbecSDK_ROS2:
+    type: git
+    url: https://github.com/orbbec/OrbbecSDK_ROS2.git
+    version: v2-main
+  src/sensor_driver/ldlidar_stl_ros2:
+    type: git
+    url: https://github.com/ldrobotSensorTeam/ldlidar_stl_ros2.git
+    version: bf668a89baf722a787dadc442860dcbf33a82f5a

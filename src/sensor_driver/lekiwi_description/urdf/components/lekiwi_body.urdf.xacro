@@ -1,0 +1,568 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <link name="base_footprint" />
+  <link name="base_link">
+    <visual>
+      <origin xyz="0.00000000 0.00000000 0.02500000" rpy="0.00000000 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/94868A713_NO_THREADS_Female_Threaded_Hex_Standoff.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.00000000 0.00000000 0.02500000" rpy="0.00000000 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/94868A713_NO_THREADS_Female_Threaded_Hex_Standoff.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.10000000 -0.02000000 0.02500000" rpy="0.00000000 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/94868A713_NO_THREADS_Female_Threaded_Hex_Standoff.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.10000000 -0.02000000 0.02500000" rpy="0.00000000 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/94868A713_NO_THREADS_Female_Threaded_Hex_Standoff.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.06732051 -0.07660254 0.02500000" rpy="0.00000000 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/94868A713_NO_THREADS_Female_Threaded_Hex_Standoff.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.06732051 -0.07660254 0.02500000" rpy="0.00000000 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/94868A713_NO_THREADS_Female_Threaded_Hex_Standoff.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.03267949 0.09660254 0.02500000" rpy="0.00000000 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/94868A713_NO_THREADS_Female_Threaded_Hex_Standoff.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.03267949 0.09660254 0.02500000" rpy="0.00000000 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/94868A713_NO_THREADS_Female_Threaded_Hex_Standoff.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.02000000 0.08650000 0.00650000" rpy="-1.57079633 -1.57079633 0.00000000" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/Battery_-_Battery_52_Ah_DC5521_Plug_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.02000000 0.08650000 0.00650000" rpy="-1.57079633 -1.57079633 0.00000000" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/Battery_-_Battery_52_Ah_DC5521_Plug_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.09960000 0.02550000 0.01786000" rpy="0.00000000 -0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/ST3215_Servo_Motor_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.09960000 0.02550000 0.01786000" rpy="0.00000000 -0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/ST3215_Servo_Motor_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.02811635 -0.09969895 0.01786000" rpy="-0.00000000 0.00000000 -2.61799388" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/ST3215_Servo_Motor_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.02811635 -0.09969895 0.01786000" rpy="-0.00000000 0.00000000 -2.61799388" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/ST3215_Servo_Motor_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.07188365 0.07350613 0.01786000" rpy="-0.00000000 0.00000000 -0.52359878" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/ST3215_Servo_Motor_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.07188365 0.07350613 0.01786000" rpy="-0.00000000 0.00000000 -0.52359878" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/ST3215_Servo_Motor_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.00000000 0.00000000 0.00000000" rpy="0.00000000 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/base_plate_layer1_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.00000000 0.00000000 0.00000000" rpy="0.00000000 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/base_plate_layer1_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.00000000 0.00000000 0.05700000" rpy="0.00000000 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/base_plate_layer2_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.00000000 0.00000000 0.05700000" rpy="0.00000000 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/base_plate_layer2_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.09000000 0.02061000 0.00350000" rpy="0.00000000 -0.00000000 -3.14159265" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/drive_motor_mount_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.09000000 0.02061000 0.00350000" rpy="0.00000000 -0.00000000 -3.14159265" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/drive_motor_mount_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.02715122 -0.08824729 0.00350000" rpy="0.00000000 -0.00000000 -1.04719755" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/drive_motor_mount_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.02715122 -0.08824729 0.00350000" rpy="0.00000000 -0.00000000 -1.04719755" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/drive_motor_mount_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.06284878 0.06763729 0.00350000" rpy="0.00000000 0.00000000 1.04719755" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/drive_motor_mount_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.06284878 0.06763729 0.00350000" rpy="0.00000000 0.00000000 1.04719755" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/drive_motor_mount_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.06000000 0.00000000 0.05700000" rpy="1.57079633 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/lidar_camera_adaptor_v2.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.06000000 0.00000000 0.05700000" rpy="1.57079633 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/lidar_camera_adaptor_v2.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.02000000 0.05000000 0.00350000" rpy="0.00000000 -0.00000000 0.00000000" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/lipo_battery_mount_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.02000000 0.05000000 0.00350000" rpy="0.00000000 -0.00000000 0.00000000" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/lipo_battery_mount_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.06000000 0.00000000 0.00600000" rpy="0.00000000 -0.00000000 -0.00000000" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/servo_controller_mount_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.06000000 0.00000000 0.00600000" rpy="0.00000000 -0.00000000 -0.00000000" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/servo_controller_mount_v1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.04993242 -0.01000000 0.05700000" rpy="0.00000000 -0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/super_nano_box_bottom_v5.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.04993242 -0.01000000 0.05700000" rpy="0.00000000 -0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/super_nano_box_bottom_v5.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.04993242 -0.01000000 0.08600000" rpy="1.57079633 0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/super_nano_box_top_v3.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.04993242 -0.01000000 0.08600000" rpy="1.57079633 0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/super_nano_box_top_v3.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.00000000 0.00000000 0.00000000" rpy="0.00000000 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/Jetson_Orin_Nano.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.00000000 0.00000000 0.00000000" rpy="0.00000000 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/Jetson_Orin_Nano.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.01044748 0.00797947 0.03736057" rpy="0 0 0" />
+      <mass value="7.77166128" />
+      <inertia ixx="0.03066942" ixy="0.00015869" ixz="0.00229932" iyy="0.03027302" iyz="0.00269150" izz="0.04051485" />
+    </inertial>
+  </link>
+  <link name="base_laser">
+    <visual>
+      <origin xyz="-0.00823585 -0.00280371 -0.01099928" rpy="3.14159265 0.00000000 -2.09439510" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/ZHENG_1_AF0_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.00823585 -0.00280371 -0.01099928" rpy="3.14159265 0.00000000 -2.09439510" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/ZHENG_1_AF0_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.00870000 0.00000000 -0.01099928" rpy="3.14159265 0.00000000 -2.09439510" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/ZHENG_1_AF1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.00870000 0.00000000 -0.01099928" rpy="3.14159265 0.00000000 -2.09439510" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/ZHENG_1_AF1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.00823585 0.00280371 -0.01099928" rpy="3.14159265 0.00000000 -2.09439510" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/ZHENG_1_AF2_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.00823585 0.00280371 -0.01099928" rpy="3.14159265 0.00000000 -2.09439510" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/ZHENG_1_AF2_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.01650000 -0.00980000 -0.01584928" rpy="1.57079633 -0.00000000 3.14159265" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/PA17X5_1_1_AF0_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.01650000 -0.00980000 -0.01584928" rpy="1.57079633 -0.00000000 3.14159265" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/PA17X5_1_1_AF0_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.00200000 0.01850000 -0.01584928" rpy="1.57079633 -0.00000000 3.14159265" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/PA17X5_1_1_AF1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.00200000 0.01850000 -0.01584928" rpy="1.57079633 -0.00000000 3.14159265" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/PA17X5_1_1_AF1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.00000013 -0.01518985 -0.01494928" rpy="-0.00000000 0.00000000 -3.14159129" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/CON1X4_P1_5_SW_14_AF0_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.00000013 -0.01518985 -0.01494928" rpy="-0.00000000 0.00000000 -3.14159129" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/CON1X4_P1_5_SW_14_AF0_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.00749997 -0.01379994 -0.01574928" rpy="-0.00000000 -0.00000000 1.57079769" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/STL-06P_TRANS_V1_2_20220624_5_A.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.00749997 -0.01379994 -0.01574928" rpy="-0.00000000 -0.00000000 1.57079769" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/STL-06P_TRANS_V1_2_20220624_5_A.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.11802789 -0.00000000 -0.01625127" rpy="0.00000000 -0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/XIAKE-KD1688-21-7-23_NEW_AF0_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.11802789 -0.00000000 -0.01625127" rpy="0.00000000 -0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/XIAKE-KD1688-21-7-23_NEW_AF0_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.00000000 0.00000000 -0.00804928" rpy="-1.57079633 0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/XIANQUAN-1_1_1_AF0_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.00000000 0.00000000 -0.00804928" rpy="-1.57079633 0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/XIANQUAN-1_1_1_AF0_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.00000000 0.00000000 -0.00804928" rpy="0.00000000 0.00000000 -0.00000000" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/LD06_SHANGGAI_NEW_1_AF0_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.00000000 0.00000000 -0.00804928" rpy="0.00000000 0.00000000 -0.00000000" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/LD06_SHANGGAI_NEW_1_AF0_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.01400071 -0.01400071 0.00125072" rpy="-1.57079633 -0.00000000 3.14159265" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/PA2X6_1_AF0_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.01400071 -0.01400071 0.00125072" rpy="-1.57079633 -0.00000000 3.14159265" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/PA2X6_1_AF0_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.01400072 0.01400071 0.00125072" rpy="-1.57079633 -0.00000000 3.14159265" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/PA2X6_1_AF1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.01400072 0.01400071 0.00125072" rpy="-1.57079633 -0.00000000 3.14159265" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/PA2X6_1_AF1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.00004251 -0.00004908 0.00157844" rpy="0 0 0" />
+      <mass value="0.14394298" />
+      <inertia ixx="0.00006116" ixy="0.00000103" ixz="0.00004770" iyy="0.00077799" iyz="-0.00000016" izz="0.00075364" />
+    </inertial>
+  </link>
+  <link name="camera_link">
+    <visual>
+      <origin xyz="0.00193113 0.00000000 -0.00000000" rpy="1.57079633 0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/BRACKET_MAX_1_1_1_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.00193113 0.00000000 -0.00000000" rpy="1.57079633 0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/BRACKET_MAX_1_1_1_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.00661887 -0.03990000 0.00460000" rpy="1.57079633 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/SCREW_CM2X035-035X1_1_1_1_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.00661887 -0.03990000 0.00460000" rpy="1.57079633 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/SCREW_CM2X035-035X1_1_1_1_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.00661887 0.03990000 0.00460000" rpy="1.57079633 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/SCREW_CM2X035-035X1_1_1_1_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.00661887 0.03990000 0.00460000" rpy="1.57079633 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/SCREW_CM2X035-035X1_1_1_1_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.00661887 0.03990000 -0.00460000" rpy="1.57079633 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/SCREW_CM2X035-035X1_1_1_1_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.00661887 0.03990000 -0.00460000" rpy="1.57079633 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/SCREW_CM2X035-035X1_1_1_1_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.00661887 -0.03990000 -0.00460000" rpy="1.57079633 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/SCREW_CM2X035-035X1_1_1_1_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.00661887 -0.03990000 -0.00460000" rpy="1.57079633 -0.00000000 -1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/SCREW_CM2X035-035X1_1_1_1_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.00193113 0.00000000 -0.00000000" rpy="1.57079633 0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/PRT0002_1_1_1_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.00193113 0.00000000 -0.00000000" rpy="1.57079633 0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/PRT0002_1_1_1_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.00193113 0.00000000 -0.00000000" rpy="1.57079633 0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/00_1-35637_1_2_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.00193113 0.00000000 -0.00000000" rpy="1.57079633 0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/00_1-35637_1_2_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.00173113 0.00000000 -0.00000000" rpy="1.57079633 0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/00_2-36696_1_1_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.00173113 0.00000000 -0.00000000" rpy="1.57079633 0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/00_2-36696_1_1_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.01058387 -0.03330000 -0.00000000" rpy="1.57079633 -1.57079633 0.00000000" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/CX90B1-_1_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.01058387 -0.03330000 -0.00000000" rpy="1.57079633 -1.57079633 0.00000000" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/CX90B1-_1_1_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.00193113 0.02500000 -0.00000000" rpy="1.57079633 0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/DS6_1_2_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.00193113 0.02500000 -0.00000000" rpy="1.57079633 0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/DS6_1_2_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.00193113 -0.02500000 -0.00000000" rpy="1.57079633 0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/DS6_1_2_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.00193113 -0.02500000 -0.00000000" rpy="1.57079633 0.00000000 1.57079633" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/DS6_1_2_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.01163113 0.01099500 0.00000500" rpy="0.00000000 -0.00000000 3.14159265" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/LENS_SP_1_2_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.01163113 0.01099500 0.00000500" rpy="0.00000000 -0.00000000 3.14159265" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/LENS_SP_1_2_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.00611113 0.00000000 -0.00000000" rpy="3.14159265 -1.57079633 0.00000000" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/MDE_1_3_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.00611113 0.00000000 -0.00000000" rpy="3.14159265 -1.57079633 0.00000000" />
+      <geometry>
+        <mesh filename="package://lekiwi_description/urdf/meshes/MDE_1_3_1.stl" scale="0.00100000 0.00100000 0.00100000" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.00230517 0.00015293 -0.00007556" rpy="0 0 0" />
+      <mass value="0.15886349" />
+      <inertia ixx="0.00011961" ixy="0.00000047" ixz="-0.00000021" iyy="0.00003131" iyz="0.00000002" izz="0.00013047" />
+    </inertial>
+  </link>
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="base_footprint" />
+    <origin xyz="0 0 -0.03294" rpy="0 0 0" />
+  </joint>
+  <joint name="base_laser_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="base_laser" />
+    <origin xyz="0.06000000 -0.00000000 0.12374928" rpy="0 0 0" />
+  </joint>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="camera_link" />
+    <origin xyz="0.10571887 -0.00000000 0.08200000" rpy="0 0 0" />
+  </joint>
+</robot>

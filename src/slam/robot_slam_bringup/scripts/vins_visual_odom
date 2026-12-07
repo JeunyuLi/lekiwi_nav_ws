@@ -1,0 +1,442 @@
+#!/usr/bin/env python3
+"""Republish VINS poses as cuVSLAM-style /visual_odom, /visual_slam_path, and /visual_keyframe.
+
+VINS reports the IMU optical frame in its own world frame. These topics use
+base_link in map: the static base_link -> IMU extrinsic removes the body
+offset, and the first base pose anchors map so its origin and yaw match the
+start of the run. Roll and pitch are left unchanged, so map +Z stays up.
+publish_tf sends odom -> base_link from the frontend odometry. When
+rect_topic is set, map -> odom is the loop correction and /visual_odom uses
+that corrected base pose. Otherwise map -> odom stays identity.
+With keyframe_from_path, each new stamp on the loop path is also published
+once on /visual_keyframe. Otherwise /vins_estimator/keyframe_pose is converted
+the same way as odometry.
+"""
+
+import math
+
+import rclpy
+from geometry_msgs.msg import PoseStamped, TransformStamped
+from nav_msgs.msg import Odometry, Path
+from rclpy.node import Node
+from rclpy.qos import HistoryPolicy, QoSProfile, ReliabilityPolicy
+from tf2_ros import Buffer, TransformBroadcaster, TransformException, TransformListener
+
+
+def _quat_to_matrix(q):
+    x, y, z, w = q
+    return (
+        (1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)),
+        (2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)),
+        (2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)),
+    )
+
+
+def _matrix_to_quat(r):
+    trace = r[0][0] + r[1][1] + r[2][2]
+    if trace > 0.0:
+        s = math.sqrt(trace + 1.0) * 2.0
+        return (
+            (r[2][1] - r[1][2]) / s,
+            (r[0][2] - r[2][0]) / s,
+            (r[1][0] - r[0][1]) / s,
+            0.25 * s,
+        )
+    if r[0][0] > r[1][1] and r[0][0] > r[2][2]:
+        s = math.sqrt(1.0 + r[0][0] - r[1][1] - r[2][2]) * 2.0
+        return (
+            0.25 * s,
+            (r[0][1] + r[1][0]) / s,
+            (r[0][2] + r[2][0]) / s,
+            (r[2][1] - r[1][2]) / s,
+        )
+    if r[1][1] > r[2][2]:
+        s = math.sqrt(1.0 + r[1][1] - r[0][0] - r[2][2]) * 2.0
+        return (
+            (r[0][1] + r[1][0]) / s,
+            0.25 * s,
+            (r[1][2] + r[2][1]) / s,
+            (r[0][2] - r[2][0]) / s,
+        )
+    s = math.sqrt(1.0 + r[2][2] - r[0][0] - r[1][1]) * 2.0
+    return (
+        (r[0][2] + r[2][0]) / s,
+        (r[1][2] + r[2][1]) / s,
+        0.25 * s,
+        (r[1][0] - r[0][1]) / s,
+    )
+
+
+def _mul(a, b):
+    ar, at = a
+    br, bt = b
+    rotation = tuple(
+        tuple(sum(ar[i][k] * br[k][j] for k in range(3)) for j in range(3))
+        for i in range(3)
+    )
+    translation = tuple(
+        sum(ar[i][k] * bt[k] for k in range(3)) + at[i] for i in range(3)
+    )
+    return rotation, translation
+
+
+def _inverse(pose):
+    rotation, translation = pose
+    transposed = tuple(tuple(rotation[j][i] for j in range(3)) for i in range(3))
+    inverse_translation = tuple(
+        -sum(transposed[i][k] * translation[k] for k in range(3)) for i in range(3)
+    )
+    return transposed, inverse_translation
+
+
+def _pose_from_quat_xyz(x, y, z, w, tx, ty, tz):
+    return _quat_to_matrix((x, y, z, w)), (tx, ty, tz)
+
+
+def _pose_from_msg(pose):
+    orientation = pose.orientation
+    position = pose.position
+    return _pose_from_quat_xyz(
+        orientation.x, orientation.y, orientation.z, orientation.w,
+        position.x, position.y, position.z,
+    )
+
+
+def _pose_from_transform(transform):
+    rotation = transform.rotation
+    translation = transform.translation
+    return _pose_from_quat_xyz(
+        rotation.x, rotation.y, rotation.z, rotation.w,
+        translation.x, translation.y, translation.z,
+    )
+
+
+def _write_pose(msg_pose, pose):
+    rotation, translation = pose
+    x, y, z, w = _matrix_to_quat(rotation)
+    msg_pose.position.x = translation[0]
+    msg_pose.position.y = translation[1]
+    msg_pose.position.z = translation[2]
+    msg_pose.orientation.x = x
+    msg_pose.orientation.y = y
+    msg_pose.orientation.z = z
+    msg_pose.orientation.w = w
+
+
+def _yaw_of(rotation):
+    return math.atan2(rotation[1][0], rotation[0][0])
+
+
+def _identity_pose():
+    return ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)), (0.0, 0.0, 0.0)
+
+
+def _stamp_key(stamp):
+    return (int(stamp.sec), int(stamp.nanosec))
+
+
+def _yaw_anchor(pose):
+    """Translation and yaw of pose, with roll and pitch removed."""
+    rotation, translation = pose
+    yaw = _yaw_of(rotation)
+    c, s = math.cos(yaw), math.sin(yaw)
+    return ((c, -s, 0.0), (s, c, 0.0), (0.0, 0.0, 1.0)), translation
+
+
+class VinsVisualOdom(Node):
+    def __init__(self):
+        super().__init__("vins_visual_odom")
+        self.declare_parameter("odom_topic", "/vins_estimator/odometry")
+        self.declare_parameter("rect_topic", "")
+        self.declare_parameter("path_topic", "/vins_estimator/path")
+        self.declare_parameter("keyframe_topic", "/vins_estimator/keyframe_pose")
+        self.declare_parameter("keyframe_from_path", False)
+        self.declare_parameter("base_frame", "base_link")
+        self.declare_parameter("odom_frame", "odom")
+        self.declare_parameter("imu_frame", "camera_gyro_optical_frame")
+        self.declare_parameter("map_frame", "map")
+        self.declare_parameter("publish_tf", True)
+
+        self._base = self.get_parameter("base_frame").value
+        self._odom = self.get_parameter("odom_frame").value
+        self._imu = self.get_parameter("imu_frame").value
+        self._map = self.get_parameter("map_frame").value
+        self._publish_tf = bool(self.get_parameter("publish_tf").value)
+        self._rect_topic = str(self.get_parameter("rect_topic").value).strip()
+        self._imu_from_base = None
+        self._map_from_world = None
+        self._pending_path = None
+        self._pending_rects = []
+        self._frontend_poses = {}
+        self._have_rect = False
+        self._logged_first = False
+        self._keyframe_from_path = bool(self.get_parameter("keyframe_from_path").value)
+        self._published_keyframe_stamps = set()
+
+        self._tf_buffer = Buffer()
+        self._tf_listener = TransformListener(self._tf_buffer, self)
+        self._tf_broadcaster = TransformBroadcaster(self)
+        self.create_timer(1.0, self._load_extrinsic)
+
+        odom_qos = QoSProfile(
+            reliability=ReliabilityPolicy.RELIABLE,
+            history=HistoryPolicy.KEEP_LAST,
+            depth=10,
+        )
+        path_qos = QoSProfile(
+            reliability=ReliabilityPolicy.RELIABLE,
+            history=HistoryPolicy.KEEP_LAST,
+            depth=1,
+        )
+        keyframe_qos = QoSProfile(
+            reliability=ReliabilityPolicy.RELIABLE,
+            history=HistoryPolicy.KEEP_LAST,
+            depth=100,
+        )
+        self._odom_pub = self.create_publisher(Odometry, "/visual_odom", odom_qos)
+        self._path_pub = self.create_publisher(Path, "/visual_slam_path", path_qos)
+        self._keyframe_pub = self.create_publisher(
+            PoseStamped, "/visual_keyframe", keyframe_qos
+        )
+        self.create_subscription(
+            Odometry,
+            self.get_parameter("odom_topic").value,
+            self._on_odom,
+            odom_qos,
+        )
+        if self._rect_topic:
+            self.create_subscription(
+                Odometry, self._rect_topic, self._on_rect, odom_qos
+            )
+        self.create_subscription(
+            Path, self.get_parameter("path_topic").value, self._on_path, 10
+        )
+        if not self._keyframe_from_path:
+            self.create_subscription(
+                Odometry,
+                self.get_parameter("keyframe_topic").value,
+                self._on_keyframe_odom,
+                odom_qos,
+            )
+        self.get_logger().info(
+            "frontend %s, rect %s, path %s, keyframes %s"
+            % (
+                self.get_parameter("odom_topic").value,
+                self._rect_topic or "(none)",
+                self.get_parameter("path_topic").value,
+                "from path" if self._keyframe_from_path
+                else self.get_parameter("keyframe_topic").value,
+            )
+        )
+
+    def _load_extrinsic(self):
+        if self._imu_from_base is not None:
+            return
+        try:
+            stamped = self._tf_buffer.lookup_transform(
+                self._base, self._imu, rclpy.time.Time()
+            )
+        except TransformException as error:
+            self.get_logger().warning(
+                "Waiting for %s -> %s: %s" % (self._base, self._imu, error)
+            )
+            return
+        base_from_imu = _pose_from_transform(stamped.transform)
+        self._imu_from_base = _inverse(base_from_imu)
+        translation = base_from_imu[1]
+        self.get_logger().info(
+            "%s -> %s: t=[%.4f, %.4f, %.4f]"
+            % (self._base, self._imu, translation[0], translation[1], translation[2])
+        )
+
+    def _world_base(self, world_from_imu):
+        return _mul(world_from_imu, self._imu_from_base)
+
+    def _anchor(self, world_from_base):
+        if self._map_from_world is not None:
+            return
+        self._map_from_world = _inverse(_yaw_anchor(world_from_base))
+        self.get_logger().info("Anchored map at the first base_link pose")
+
+    def _to_map(self, world_from_base):
+        return _mul(self._map_from_world, world_from_base)
+
+    def _on_odom(self, msg):
+        if self._imu_from_base is None:
+            self._load_extrinsic()
+        if self._imu_from_base is None:
+            return
+        world_from_base = self._world_base(_pose_from_msg(msg.pose.pose))
+        self._anchor(world_from_base)
+        anchored = self._to_map(world_from_base)
+        self._remember_frontend(msg.header.stamp, anchored)
+        self._publish_base_tf(msg.header.stamp, anchored)
+        if not self._rect_topic:
+            self._publish_map_tf(msg.header.stamp, _identity_pose())
+            self._publish_visual(msg.header.stamp, anchored)
+        else:
+            if not self._have_rect:
+                self._publish_map_tf(msg.header.stamp, _identity_pose())
+            self._flush_rects()
+        if not self._logged_first:
+            self._logged_first = True
+            self.get_logger().info(
+                "first /visual_odom t=[%.3f, %.3f, %.3f] yaw=%.3f"
+                % (
+                    anchored[1][0],
+                    anchored[1][1],
+                    anchored[1][2],
+                    _yaw_of(anchored[0]),
+                )
+            )
+        if self._pending_path is not None:
+            pending = self._pending_path
+            self._pending_path = None
+            self._publish_path(pending)
+
+    def _remember_frontend(self, stamp, pose):
+        key = _stamp_key(stamp)
+        self._frontend_poses[key] = pose
+        if len(self._frontend_poses) > 100:
+            oldest = next(iter(self._frontend_poses))
+            del self._frontend_poses[oldest]
+
+    def _publish_visual(self, stamp, map_from_base):
+        out = Odometry()
+        out.header.stamp = stamp
+        out.header.frame_id = self._map
+        out.child_frame_id = self._base
+        _write_pose(out.pose.pose, map_from_base)
+        self._odom_pub.publish(out)
+
+    def _fill_transform(self, transform, pose):
+        rotation, translation = pose
+        x, y, z, w = _matrix_to_quat(rotation)
+        transform.translation.x = translation[0]
+        transform.translation.y = translation[1]
+        transform.translation.z = translation[2]
+        transform.rotation.x = x
+        transform.rotation.y = y
+        transform.rotation.z = z
+        transform.rotation.w = w
+
+    def _publish_base_tf(self, stamp, odom_from_base):
+        if not self._publish_tf:
+            return
+        odom_to_base = TransformStamped()
+        odom_to_base.header.stamp = stamp
+        odom_to_base.header.frame_id = self._odom
+        odom_to_base.child_frame_id = self._base
+        self._fill_transform(odom_to_base.transform, odom_from_base)
+        self._tf_broadcaster.sendTransform(odom_to_base)
+
+    def _publish_map_tf(self, stamp, map_from_odom):
+        if not self._publish_tf:
+            return
+        map_to_odom = TransformStamped()
+        map_to_odom.header.stamp = stamp
+        map_to_odom.header.frame_id = self._map
+        map_to_odom.child_frame_id = self._odom
+        self._fill_transform(map_to_odom.transform, map_from_odom)
+        self._tf_broadcaster.sendTransform(map_to_odom)
+
+    def _on_rect(self, msg):
+        if self._imu_from_base is None:
+            self._load_extrinsic()
+        if self._imu_from_base is None or self._map_from_world is None:
+            self._pending_rects.append(msg)
+            return
+        self._pending_rects.append(msg)
+        self._flush_rects()
+
+    def _flush_rects(self):
+        if self._map_from_world is None or self._imu_from_base is None:
+            return
+        pending = self._pending_rects
+        self._pending_rects = []
+        for msg in pending:
+            frontend = self._frontend_poses.get(_stamp_key(msg.header.stamp))
+            if frontend is None:
+                self._pending_rects.append(msg)
+                continue
+            rect = self._to_map(self._world_base(_pose_from_msg(msg.pose.pose)))
+            self._have_rect = True
+            self._publish_map_tf(msg.header.stamp, _mul(rect, _inverse(frontend)))
+            self._publish_visual(msg.header.stamp, rect)
+        if len(self._pending_rects) > 50:
+            self._pending_rects = self._pending_rects[-50:]
+
+    def _on_path(self, msg):
+        if self._imu_from_base is None:
+            self._load_extrinsic()
+        if self._imu_from_base is None or self._map_from_world is None:
+            self._pending_path = msg
+            return
+        self._publish_path(msg)
+
+    def _publish_path(self, msg):
+        out = Path()
+        out.header.stamp = msg.header.stamp
+        out.header.frame_id = self._map
+        for stamped in msg.poses:
+            pose = PoseStamped()
+            pose.header.stamp = stamped.header.stamp
+            pose.header.frame_id = self._map
+            _write_pose(
+                pose.pose,
+                self._to_map(self._world_base(_pose_from_msg(stamped.pose))),
+            )
+            out.poses.append(pose)
+        self._path_pub.publish(out)
+        if self._keyframe_from_path:
+            self._publish_new_keyframes(out)
+
+
+    def _on_keyframe_odom(self, msg):
+        if self._imu_from_base is None:
+            self._load_extrinsic()
+        if self._imu_from_base is None or self._map_from_world is None:
+            return
+        world_from_base = self._world_base(_pose_from_msg(msg.pose.pose))
+        pose = PoseStamped()
+        pose.header.stamp = msg.header.stamp
+        pose.header.frame_id = self._map
+        _write_pose(pose.pose, self._to_map(world_from_base))
+        self._publish_keyframe_once(pose)
+
+    def _publish_new_keyframes(self, path):
+        fresh = []
+        for stamped in path.poses:
+            key = (int(stamped.header.stamp.sec), int(stamped.header.stamp.nanosec))
+            if key in self._published_keyframe_stamps:
+                continue
+            fresh.append(stamped)
+        fresh.sort(key=lambda stamped: (
+            int(stamped.header.stamp.sec), int(stamped.header.stamp.nanosec)
+        ))
+        for stamped in fresh:
+            self._publish_keyframe_once(stamped)
+
+    def _publish_keyframe_once(self, pose):
+        key = (int(pose.header.stamp.sec), int(pose.header.stamp.nanosec))
+        if key in self._published_keyframe_stamps:
+            return
+        self._published_keyframe_stamps.add(key)
+        self._keyframe_pub.publish(pose)
+
+
+def main():
+    rclpy.init()
+    node = VinsVisualOdom()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == "__main__":
+    main()

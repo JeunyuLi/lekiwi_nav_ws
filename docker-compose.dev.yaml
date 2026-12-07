@@ -1,0 +1,53 @@
+# 开发容器 run-dev。USB / GPU 对齐 sensor_driver_ws 的 run-dev。
+# CUDA 工具链只读挂载宿主机 /usr/local/cuda（软链接由 Docker 在宿主机解析），不打进镜像。
+# Jetson 驱动库由 runtime: nvidia 在启动时挂入，因此必须设置 NVIDIA_VISIBLE_DEVICES。
+
+name: lekiwi-nav-ws-dev-${USER:-user}
+
+services:
+  run-dev:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: lekiwi-nav-ws-dev:local
+    network_mode: host
+    ipc: host
+    cap_add:
+      - SYS_NICE
+      - IPC_LOCK
+    ulimits:
+      rtprio: 99
+      memlock: -1
+      nice: -20
+    env_file:
+      - path: .env
+        required: true
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      QT_X11_NO_MITSHM: "1"
+      NVIDIA_DRIVER_CAPABILITIES: ${NVIDIA_DRIVER_CAPABILITIES:-all}
+      NVIDIA_VISIBLE_DEVICES: ${NVIDIA_VISIBLE_DEVICES:-all}
+      XAUTHORITY: /home/devuser/.Xauthority
+    privileged: true
+    group_add:
+      - dialout
+      - plugdev
+      - video
+      # Jetson iGPU 的 /dev/dri/renderD* 属于 render。缺这个组时 CUDA 返回 801。
+      - render
+    volumes:
+      - .:/overlay_ws/lekiwi_nav_ws:rw
+      - ./docker/entrypoint.sh:/entrypoint.sh:ro
+      - /etc/localtime:/etc/localtime:ro
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY:-$HOME/.Xauthority}:/home/devuser/.Xauthority:ro
+      - /dev:/dev
+      - /etc/udev/rules.d:/etc/udev/rules.d:ro
+      - /lib/modules:/lib/modules:ro
+      - ${CUDA_ROOT:-/usr/local/cuda}:/usr/local/cuda:ro
+      # 只挂到旁路目录。初始化脚本只把 libcudnn*.so* 链进 /usr/local/cudnn/lib。
+      - ${HOST_CUDNN_DIR:-/usr/local/cuda}:/opt/host-cudnn:ro
+    working_dir: /overlay_ws/lekiwi_nav_ws
+    stdin_open: true
+    tty: true
+    runtime: nvidia

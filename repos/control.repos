@@ -1,0 +1,5 @@
+repositories:
+  src/control/lerobot:
+    type: git
+    url: https://github.com/huggingface/lerobot.git
+    version: ff71cae1ae2d09fd035553c35da65888ed6c8304

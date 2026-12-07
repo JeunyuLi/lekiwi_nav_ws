@@ -1,0 +1,2 @@
+# base_link -> base_footprint（z = -0.03294）由 lekiwi_description 的 xacro 发布。
+static_transforms: []

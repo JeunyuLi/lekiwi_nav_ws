@@ -1,0 +1,9 @@
+{
+  "name": "lekiwi_nav_ws",
+  "dockerComposeFile": "../docker-compose.dev.yaml",
+  "service": "run-dev",
+  "runServices": ["run-dev"],
+  "workspaceFolder": "/overlay_ws/lekiwi_nav_ws",
+  "remoteUser": "devuser",
+  "updateRemoteUserUID": true
+}

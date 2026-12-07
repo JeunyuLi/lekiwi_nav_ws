@@ -1,0 +1,14 @@
+# 双目红外 + IMU。/camera/imu 由 robot_sensor_bringup 的 camera_imu_merger 发布。
+# acc_n / gyr_n / acc_w / gyr_w 是每个采样的标准差，不是连续时间噪声密度。
+# 出厂密度（rad/s/√Hz、m/s²/√Hz 及对应 random walk）乘以 sqrt(200)。
+vins_estimator:
+  ros__parameters:
+    imu: 1
+    num_of_cam: 2
+    imu_topic: /camera/imu
+    estimate_extrinsic: 0
+    estimate_td: 1
+    acc_n: 0.005656854
+    gyr_n: 0.000452548
+    acc_w: 0.001131371
+    gyr_w: 2.828427e-05

@@ -1,0 +1,10 @@
+# RGBD 模式：开激光的未压缩彩色和深度，由 laser_frame_router 转发，不用 IMU。
+cuvslam_node:
+  ros__parameters:
+    use_compressed: false
+    reliable_qos: true
+    color_topic: /camera/laser_on/color
+    depth_topic: /camera/laser_on/depth
+    camera_info_topic: /camera/color/camera_info
+    camera_optical_frame: camera_color_optical_frame
+    rgbd_sync_slop: 0.05

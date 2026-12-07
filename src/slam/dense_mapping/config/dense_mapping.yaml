@@ -1,0 +1,17 @@
+dense_mapping:
+  ros__parameters:
+    keyframe_topic: /visual_keyframe
+    path_topic: /visual_slam_path
+    depth_topic: /camera/laser_on/depth
+    color_topic: /camera/laser_on/color
+    depth_info_topic: /camera/depth/camera_info
+    cloud_topic: /dense_mapping/cloud
+    map_frame: map
+    base_frame: base_link
+    camera_frame: camera_color_optical_frame
+    pixel_stride: 6
+    max_range_m: 5.0
+    min_range_m: 0.05
+    sync_slop_sec: 0.05
+    pose_translation_threshold_m: 0.01
+    pose_rotation_threshold_rad: 0.01

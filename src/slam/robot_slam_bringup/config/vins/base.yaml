@@ -1,0 +1,115 @@
+# Gemini 335 两种里程计模式共用的参数。模式专用参数在 modes/stereo.yaml 或 modes/stereo_imu.yaml。
+# slam.yaml 里的 odometry_mode 决定 launch 加载哪一份。
+# launch 会把 vins_estimator 这三份合并成 VINS 能读的 OpenCV YAML，并按 cameras 写出相机标定。
+# nvblox_node 这段只给建图节点用，和 cuVSLAM 的配置无关。
+vins_estimator:
+  ros__parameters:
+    image0_topic: /camera/laser_off/left_ir
+    image1_topic: /camera/laser_off/right_ir
+    cam0_calib: left_ir_pinhole.yaml
+    cam1_calib: right_ir_pinhole.yaml
+    image_width: 640
+    image_height: 480
+
+    # 640x480 左/右 IR，plumb_bob，畸变全 0。来自 /camera/left_ir/camera_info。
+    cameras:
+      left:
+        camera_name: left_ir
+        fx: 373.45098876953125
+        fy: 373.45098876953125
+        cx: 318.5
+        cy: 237.0
+        k1: 0.0
+        k2: 0.0
+        p1: 0.0
+        p2: 0.0
+      right:
+        camera_name: right_ir
+        fx: 373.45098876953125
+        fy: 373.45098876953125
+        cx: 318.5
+        cy: 237.0
+        k1: 0.0
+        k2: 0.0
+        p1: 0.0
+        p2: 0.0
+
+    # IMU optical <- IR optical。stereo 模式会改成以左 IR 为 body。
+    body_T_cam0:
+      - [1.0, 0.0, 0.0, -0.000246]
+      - [0.0, 1.0, 0.0, -0.000065]
+      - [0.0, 0.0, 1.0, 0.016948]
+      - [0.0, 0.0, 0.0, 1.0]
+    body_T_cam1:
+      - [1.0, 0.0, 0.0, 0.050307]
+      - [0.0, 1.0, 0.0, -0.000065]
+      - [0.0, 0.0, 1.0, 0.016948]
+      - [0.0, 0.0, 0.0, 1.0]
+
+    use_gpu: 0
+    use_gpu_acc_flow: 0
+    use_gpu_ceres: 0
+
+    # 1 会在跟踪后再丢掉一半图像。
+    multiple_thread: 0
+    max_cnt: 200
+    min_dist: 20
+    freq: 0
+    F_threshold: 1.0
+    show_track: 0
+    flow_back: 1
+
+    max_solver_time: 0.04
+    max_num_iterations: 8
+    keyframe_parallax: 10.0
+    g_norm: 9.81007
+    td: 0.0
+
+# 与 cuVSLAM 建图同一套体素和融合参数，但属于 VINS 自己的配置。
+# launch 只把这一段写进 nvblox 参数文件。上面的外参矩阵不能整份交给 nvblox。
+nvblox_node:
+  ros__parameters:
+    voxel_size: 0.05
+    # 占用栅格每边最多格数。0.05m 时 8000 格约 400m。超出后 Map 会被裁掉，再加大这个值。
+    max_grid_voxels: 8000
+    max_integration_distance: 5.0
+    slice_height: 0.1
+    slice_thickness: 0.3
+    occupancy_threshold: -0.01
+    free_threshold: 0.01
+    grid_publish_rate: 1.0
+    mesh_publish_rate: 0.5
+    esdf_publish_rate: 1.0
+    esdf_slice_min_height: -0.1
+    esdf_slice_max_height: 1.5
+    esdf_slice_num_heights: 5
+    esdf_distance_threshold: 2.0
+    # 是否生成并发布二维占据栅格 /nvblox/occupancy_grid。频率仍由 grid_publish_rate 决定。
+    publish_occupancy_grid: true
+    # 是否生成并发布 /nvblox/esdf_costmap 和 /nvblox/esdf_pointcloud。false 时不更新 ESDF。
+    publish_esdf: true
+    # 是否生成并发布 /nvblox/color_mesh。false 时不再融合颜色，也不抽取网格。
+    publish_color_mesh: true
+    integrate_color: true
+    map_frame: map
+    reliable_qos: true
+    save_name: nvblox_map
+    save_dir: ~/maps
+    load_map: ""
+    odom_topic: /visual_odom
+    keyframe_topic: /visual_keyframe
+    camera_optical_frame: camera_color_optical_frame
+    color_topic: /camera/color/image_raw
+    depth_topic: /camera/depth/image_raw
+    color_info_topic: /camera/color/camera_info
+    depth_info_topic: /camera/depth/camera_info
+    keyframe_distance: 0.05
+    keyframe_angle: 0.052
+    stationary_window: 90
+    stationary_enter_distance: 0.02
+    stationary_exit_distance: 0.15
+    motion_confirm_frames: 15
+    esdf_obstacle_distance: 0.15
+    observed_weight_threshold: 0.5
+    # slam.yaml 里的同名项会覆盖这里。
+    ground_constrain: true

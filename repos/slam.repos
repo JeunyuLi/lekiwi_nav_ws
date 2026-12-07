@@ -1,0 +1,28 @@
+# Install vcstool: sudo apt-get install python3-vcstool
+# Usage (from workspace root): vcs import < repos/slam.repos
+#
+# cartographer 与 cartographer_ros 固定到上游 ros2 分支的 commit。
+# 部署时直接 clone 这两个仓库，不要在第三方目录里改代码；
+# lekiwi 的 launch 和 lua 在 src/slam/robot_slam_bringup。
+
+repositories:
+  src/slam/cuVSLAM:
+    type: git
+    url: https://github.com/nvidia-isaac/cuVSLAM.git
+    version: v17.0.0
+  src/slam/cartographer:
+    type: git
+    url: https://github.com/ros2/cartographer.git
+    version: 1489fc933b6e0b1da936ca08af462abe559dd02e
+  src/slam/cartographer_ros:
+    type: git
+    url: https://github.com/ros2/cartographer_ros.git
+    version: 743345256b43a7fd95765d40c7332b6f31ab66bb
+  src/slam/nvblox:
+    type: git
+    url: https://github.com/nvidia-isaac/nvblox.git
+    version: 24eee4948768682fa1ffb969b881efee4fca29c2
+  src/slam/VINS-Fusion_ros2:
+    type: git
+    url: https://github.com/JeunyuLi/VINS-Fusion_ros2.git
+    version: 80692fd1c47be173613707cd9e9ee323fb1232b3

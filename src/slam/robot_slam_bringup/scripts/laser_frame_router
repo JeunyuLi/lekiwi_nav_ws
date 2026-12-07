@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Route Gemini 335 Laser On-Off frames to cuVSLAM and nvblox.
+
+Laser-off frames (hdr_sequence_index == 1) republish the left and right IR
+images. Laser-on frames (hdr_sequence_index == 0) republish depth and color.
+The two paths are synchronized separately so a missing depth frame cannot
+stall the IR stream.
+"""
+
+import json
+
+import rclpy
+from message_filters import ApproximateTimeSynchronizer, Subscriber
+from orbbec_camera_msgs.msg import Metadata
+from rclpy.node import Node
+from rclpy.qos import HistoryPolicy, QoSProfile, ReliabilityPolicy
+from sensor_msgs.msg import Image
+
+LASER_ON = 0
+LASER_OFF = 1
+SYNC_SLOP_SEC = 0.02
+SYNC_QUEUE = 30
+INDEX_CACHE_SEC = 1.0
+DEPTH_INDEX_WAIT_SEC = 0.05
+
+
+def stamp_key(stamp):
+    return (stamp.sec, stamp.nanosec)
+
+
+def stamp_sec(stamp):
+    return stamp.sec + stamp.nanosec * 1e-9
+
+
+def sequence_index(metadata):
+    try:
+        payload = json.loads(metadata.json_data)
+    except json.JSONDecodeError:
+        return None
+    value = payload.get("hdr_sequence_index")
+    if value is None:
+        return None
+    return int(value)
+
+
+class LaserFrameRouter(Node):
+    def __init__(self):
+        super().__init__("laser_frame_router")
+        qos = QoSProfile(
+            reliability=ReliabilityPolicy.RELIABLE,
+            history=HistoryPolicy.KEEP_LAST,
+            depth=10,
+        )
+        self._ir_index_by_stamp = {}
+        self._pending_depth = []
+
+        self._left_pub = self.create_publisher(Image, "/camera/laser_off/left_ir", qos)
+        self._right_pub = self.create_publisher(Image, "/camera/laser_off/right_ir", qos)
+        self._depth_pub = self.create_publisher(Image, "/camera/laser_on/depth", qos)
+        self._color_pub = self.create_publisher(Image, "/camera/laser_on/color", qos)
+
+        left = Subscriber(self, Image, "/camera/left_ir/image_raw", qos_profile=qos)
+        right = Subscriber(self, Image, "/camera/right_ir/image_raw", qos_profile=qos)
+        left_meta = Subscriber(self, Metadata, "/camera/left_ir/metadata", qos_profile=qos)
+        self._ir_sync = ApproximateTimeSynchronizer(
+            [left, right, left_meta], SYNC_QUEUE, SYNC_SLOP_SEC
+        )
+        self._ir_sync.registerCallback(self._on_ir)
+
+        depth = Subscriber(self, Image, "/camera/depth/image_raw", qos_profile=qos)
+        color = Subscriber(self, Image, "/camera/color/image_raw", qos_profile=qos)
+        depth_meta = Subscriber(self, Metadata, "/camera/depth/metadata", qos_profile=qos)
+        self._depth_sync = ApproximateTimeSynchronizer(
+            [depth, color, depth_meta], SYNC_QUEUE, SYNC_SLOP_SEC
+        )
+        self._depth_sync.registerCallback(self._on_depth)
+
+        self.create_timer(0.02, self._flush_pending_depth)
+
+    def _remember_index(self, stamp, index):
+        now = stamp_sec(stamp)
+        self._ir_index_by_stamp[stamp_key(stamp)] = (index, now)
+        expired = [
+            key
+            for key, (_, stored_at) in self._ir_index_by_stamp.items()
+            if now - stored_at > INDEX_CACHE_SEC
+        ]
+        for key in expired:
+            del self._ir_index_by_stamp[key]
+
+    def _on_ir(self, left, right, metadata):
+        index = sequence_index(metadata)
+        if index is not None:
+            self._remember_index(left.header.stamp, index)
+            self._flush_pending_depth()
+        if index != LASER_OFF:
+            return
+        self._left_pub.publish(left)
+        self._right_pub.publish(right)
+
+    def _depth_index(self, depth, metadata):
+        index = sequence_index(metadata)
+        if index is not None:
+            return index
+        cached = self._ir_index_by_stamp.get(stamp_key(depth.header.stamp))
+        if cached is None:
+            return None
+        return cached[0]
+
+    def _publish_depth(self, depth, color):
+        self._depth_pub.publish(depth)
+        self._color_pub.publish(color)
+
+    def _on_depth(self, depth, color, metadata):
+        index = self._depth_index(depth, metadata)
+        if index is None:
+            self._pending_depth.append((depth, color, self.get_clock().now()))
+            return
+        if index == LASER_ON:
+            self._publish_depth(depth, color)
+
+    def _flush_pending_depth(self):
+        if not self._pending_depth:
+            return
+        now = self.get_clock().now()
+        remaining = []
+        for depth, color, arrived in self._pending_depth:
+            cached = self._ir_index_by_stamp.get(stamp_key(depth.header.stamp))
+            if cached is not None:
+                if cached[0] == LASER_ON:
+                    self._publish_depth(depth, color)
+                continue
+            if (now - arrived).nanoseconds > int(DEPTH_INDEX_WAIT_SEC * 1e9):
+                self.get_logger().warning(
+                    "Dropped a depth frame: no hdr_sequence_index for this stamp"
+                )
+                continue
+            remaining.append((depth, color, arrived))
+        self._pending_depth = remaining
+
+
+def main():
+    rclpy.init()
+    node = LaserFrameRouter()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
+
+
+if __name__ == "__main__":
+    main()

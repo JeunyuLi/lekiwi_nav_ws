@@ -1,0 +1,38 @@
+# LDROBOT LD06。串口被驱动独占，不要再另起 ldlidar 节点。
+# base_link -> base_laser 由 lekiwi_description 的 robot_state_publisher 发布。
+# 不要同时跑 ld06.launch.py，那个文件还会再发一条相同的边。
+role: ld06
+type: lidar
+connection: usb
+enabled: true
+
+udev:
+  id_vendor: "10c4"
+  id_product: "ea60"
+  symlink: null
+
+driver:
+  package: ldlidar_stl_ros2
+  executable: ldlidar_stl_ros2_node
+  parameters:
+    product_name: LDLiDAR_LD06
+    topic_name: scan
+    frame_id: base_laser
+    port_name: /dev/ttyUSB0
+    port_baudrate: 230400
+    laser_scan_dir: true
+    enable_angle_crop_func: false
+    angle_crop_min: 135.0
+    angle_crop_max: 225.0
+
+extrinsic:
+  name: base_link_to_base_laser
+  parent_frame: base_link
+  child_frame: base_laser
+  x: 0.06
+  y: 0.0
+  z: 0.12374928
+  roll: 0.0
+  pitch: 0.0
+  yaw: 0.0
+  publish_tf: false
