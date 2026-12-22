@@ -572,8 +572,9 @@ else
     echo "自检失败: deps/nvblox 缺少库或 CMake 配置" >&2
     check_failed=1
   fi
-  if ldconfig -p | grep -q 'libcudnn\.so\.9 '; then
-    echo "ok: $(ldconfig -p | awk '/libcudnn\.so\.9 / { print; exit }')"
+  so9="$(lookup_cudnn_so9 || true)"
+  if [[ -n "$so9" && -e "$so9" ]]; then
+    echo "ok: libcudnn.so.9 => $so9"
   else
     echo "自检失败: ldconfig 找不到 libcudnn.so.9" >&2
     check_failed=1

@@ -9,7 +9,10 @@
 ```bash
 vcs import < repos/sensor_driver.repos
 vcs import < repos/slam.repos
+vcs import < repos/control.repos
 ```
+如果因为网络问题下载不顺利，只需要吧这些仓库手动下载到指定目录即可
+
 
 ## 进入容器
 
@@ -28,6 +31,8 @@ bash scripts/init_workspace.sh
 ```
 
 脚本会安装 `vcstool` 和 `git-lfs`，按 [`repos/`](repos/README.md) 拉取子仓库（已有目录跳过），打上已知修复（`cartographer_ros` 的 gflags 补丁、检查 `ldlidar` 的 `pthread.h`），源码编译 cuVSLAM 和 Python 3.12 绑定、编译 nvblox 并把 `nvblox_torch` 装进系统 Python 3.12，再 `colcon` 编译传感器和 SLAM 的 ROS 包。然后用 apt 安装 `ffmpeg`，并把 `lerobot[lekiwi]` 以可编辑方式装进系统 Python 3.12。可以重复执行。nvblox 的 PyTorch 封装要求 `torch<=2.9.1`。系统 Python 没有 torch 时，aarch64 从 Jetson AI Lab 安装 torch 2.8.0 和 torchvision 0.23.0，x86_64 按 CUDA 主版本从 PyTorch 官方 index 安装。设置 `TORCH_INDEX_URL` 时两种架构都用该地址。
+
+如果因为网络等原因不成功，可以多试几次
 
 跳过其中一段：
 

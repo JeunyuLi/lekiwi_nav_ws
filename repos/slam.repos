@@ -25,4 +25,4 @@ repositories:
   src/slam/VINS-Fusion_ros2:
     type: git
     url: https://github.com/JeunyuLi/VINS-Fusion_ros2.git
-    version: 80692fd1c47be173613707cd9e9ee323fb1232b3
+    version: 85a3397edac759281b406c9493b28bdf3b23b98e
