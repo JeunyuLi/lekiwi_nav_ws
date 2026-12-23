@@ -66,6 +66,12 @@ Orin Nano 内存不够时：`JOBS=4 bash scripts/init_workspace.sh`。nvblox 的
 
 相机的 udev 规则仍在宿主机执行：`sudo bash deployment/host/install_orbbec_udev.sh`。
 
+## 仿真环境搭建
+
+1. 下载对应的仿真环境：https://huggingface.co/datasets/spatialverse/InteriorAgent/tree/main/kujiale_0004
+
+2. 放在指定目录下 src/simulation/assets/enviroments/InteriorAgent/kujiale_0004 。
+
 ## 传感器 bringup
 
 `src/sensor_driver/robot_sensor_bringup` 用一份 YAML 启动 Orbbec Gemini 335 和 LD06，并发布静态 TF。分辨率、结构光（`enable_laser`）、某个传感器开不开、外参，都改 `config/`，不用改 launch。说明见 [`src/sensor_driver/robot_sensor_bringup/README.md`](src/sensor_driver/robot_sensor_bringup/README.md)。
