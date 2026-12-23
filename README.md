@@ -1,5 +1,10 @@
 # lekiwi_nav_ws
 
+![Demo](assets/simulation.png)
+
+基于isaacsim进行仿真：<https://www.bilibili.com/video/BV1cj1ez8E37>
+真机运行：<https://www.bilibili.com/video/BV12Uk4zkEJK>
+
 开发容器：ROS 2 Jazzy（系统 Python 3.12）、宿主机 `/usr/local/cuda`、Jetson 驱动由 NVIDIA Container Toolkit 挂入。Orbbec Gemini 335 的 ROS 驱动在 `src/sensor_driver/OrbbecSDK_ROS2`。PyCuVSLAM 用 `/opt/cuvslam-venv`（Python 3.10）跑 `src/slam/cuVSLAM/examples/orbbec/run_rgbd.py`。
 
 本机访问 `registry-1.docker.io` 会 TLS 超时，镜像从 `docker.m.daocloud.io/library/ubuntu:24.04` 构建，并安装与官方 `osrf/ros:jazzy-ros-base` 相同的 `ros-jazzy-ros-base`。
